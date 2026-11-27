@@ -1,0 +1,181 @@
+<!-- NewsMoose/temlpates?NewsMoose/newsletter_form.html -->
+{% extends 'base.html' %}
+{% block title %}
+  News Moose - 
+  {% if newsletter.pk %}
+    Edit Newsletter
+  {% else %}
+    Create Newsletter
+  {% endif %}
+{% endblock %}
+
+{% block nav_links %}
+  {% if is_editor %}
+    <a class="nav-link" href="{% url 'editor_home' %}">Dashboard</a>
+  {% else %}
+    <a class="nav-link" href="{% url 'journalist_home' %}">Dashboard</a>
+  {% endif %}
+  <a class="nav-ink ms-auto" href="{% url 'logout' %}">Log Out</a>
+{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center mb-2">
+    <div class="col text-center">
+      <h1 class="fw-bold">
+        {% if newsletter.pk %}
+          Edit Newsletter
+        {% else %}
+          Create Newsletter
+        {% endif %}
+      </h1>
+      {% if publisher and not is_editor %}
+        <p>
+          Create or edit the newsletter using the form below. Note that this
+          newsletter will be published on behalf of your publisher once approved.
+          Make sure you save your work by clicking the save button below. If
+          you navigate away from this page without saving, all changes will be
+          lost. In creation mode, you will first have to save the newsletter
+          then access it in your workspace to add or remove articles.
+        </p>
+      {% elif not is_editor %}
+        <p>
+          Create or edit the newsletter using the form below. Note that this
+          newsletter will be published independently once approved. Make sure you
+          save your work by clicking the save button below. If you navigate away
+          from this page without saving, all changes will be lost. In creation mode,
+          you will first have to save the newsletter then access it in your workspace
+          to add or remove articles.
+        </p>
+      {% else %}
+        <p>
+          Review and make changes to the newsletter using the form below. Once
+          you are happy with the content, you can Approve and Publish. You 
+          can also save the changes and return later to approve. Note if
+          you navigate away from this page without saving, all changes will
+          be lost.
+        </p>
+      {% endif %}
+    </div>
+  </div>
+  
+  <div class="row justify-content-start mb-2">
+    <form method="POST" action="{% if editor_review %}{% url 'review_newsletter' pk=newsletter.pk %}{% elif newsletter.pk %}{% url 'update_newsletter' pk=newsletter.pk %}{% elif publisher %}{% url 'create_newsletter' pub_pk=publisher.pk %}{% else %}{% url 'create_newsletter' %}{% endif %}">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label for="title" class="form-label">Newsletter Title</label>
+        <input type="text" class="form-control" id="title" name="title" value="{{ newsletter.title|default:"" }}" required>
+      </div>
+      
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea class="form-control" id="description" name="description" rows="4" required>
+          {{ newletter.description|default:"" }}
+        </textarea>
+      </div>
+
+      <div class="d-flex mb-2">
+        {% if editor_review %}
+          <button type="submit" class="btn btn-primary" name="action" value="save">Save Review Changes</button>
+          <button type="submit" class="btn btn-primary ms-auto" name="action" value="approve">Approve and Publish</button>
+        {% else %}
+          <button type="submit" class="btn btn-primary" name="action" value="save">
+            {% if newsletter.pk %}
+              Save Changes
+            {% else %}
+              Create Newsletter
+            {% endif %}
+          </button>
+          {% if newsletter.pk %}
+            <button type="submit" class="btn btn-primary ms-auto" name="action" value="submit">Submit for review</button>
+          {% endif %}
+        {% endif %}            
+      </div>
+      <div class="d-flex mb-2">
+        {% if newsletter.pk %}
+          <a class="btn btn-danger" href="{% url 'delete_newsletter' pk=newsletter.pk %}">Delete</a>
+        {% endif %}
+        <a class="btn btn-primary" href="{% if editor_review %}{% url 'editor_home' %}{% elif newsletter.pk %}{% url 'journalist_wip' %}{% else %}{% url 'journalist_home' %}{% endif %}">
+          Exit Editing
+        </a>
+      </div>
+    </from>
+  </div>
+
+  {% if editor_review %}
+    <div class="row justify-content-start mb-2">
+      <h2 class="fw-bold">Articles in Newsletter</h2>
+      {% for article in articles %}
+        <div class="col-md-6 col-lg-4">
+          <div class="card w-100">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">{{ article.title }}</h5>
+              <p class="card-text">{{ article.content|turncatewords:25 }}</p>
+              <form method="POST">
+	        {% csrf_token %}
+                <input type="hidden" name="art_pk" value="{{ article.pk }}">
+                <button type="submit" class="btn btn-danger" name="action" value="remove">
+                  Remove Article
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <div class="col-12">
+          <div class="alert alert-info">
+            No articles in newsletter.
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% elif newsletter.pk %}
+    <div class="row justify-content-start mb-2">
+      <h2 class="fw-bold">Articles in Newsletter</h2>
+      {% for article in added_articles %}
+        <div class="col-md-6 col-lg-4">
+          <div class="card w-100">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">{{ article.title }}</5>
+              <p class="card-text">{{ article.content|truncatewords:25 }}</p>
+              <form method="POST">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger" name="action" value="remove">
+                  Remove Article
+                </button>
+              </form>              
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <div class="col-12">
+          <div class="alert alert-info">
+            No articles in newsletter.
+          </div>
+        </div>
+      {% endfor %}
+      <h2 class="fw-bold">Articles Available to Add</h2>
+      {% for article in available_articles %}
+        <div class="col-md-6 col-lg-4">
+          <div class="card w-100">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">{{ article.title }}</h5>
+              <p class="card-text">{{ article.content|truncatewords:25 }}</p>
+              <form method="POST">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary" name="action" value="add">
+                  Add Article
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <div class="col-12">
+          <div class="alert alert-info">
+            No articles available to add
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+{% endblock %}

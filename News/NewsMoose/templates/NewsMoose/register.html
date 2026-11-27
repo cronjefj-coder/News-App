@@ -1,0 +1,103 @@
+<!-- NewsMoose/templates/Newsmoose/register.html -->
+{% extends 'base.html' %}
+{% block title %}
+  News Moose - Register
+{% endblock %}
+
+{% block nav_links %}
+  <a class="nav-link" href="{% url 'welcome' %}">Home</a>
+  <a class="nav-link" href="{% url 'login' %}">Log In</a>
+  <a class="nav-link active" aria-current="page" href="{% url 'register' %}">
+    Register
+  </a>
+{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-start mb-2">
+    <h1 class="fw-bold">Create Account</h1>
+    <p>
+      Create your user account here. The application allows for different roles
+      of your choice. Fill out the form below to register.
+    </p>
+    <h3 class="fw-bold">Reader:</h3>
+    <p>
+      As a reader you have full access to all published articles and newsletters
+      published by journalists or publishers. You can also choose to subscribe to
+      a publisher or journalist. With a subscription you will recieve the latest
+      articles and newsletters in your inbox.<br>
+    </p>
+    <h3 class="fw-bold">Journalist:</h3>
+    <p>
+      As a journalist you will be able to create, edit or delete newsletters and
+      articles. You can either create independent articles and newsletters or if 
+      you are afilliated with publishers, you can visit their site and create
+      articles and newsletters on behalf of the publishers. Note that all articles
+      will have to be approved by an editor before it will be published on the app.<br>
+    </p>
+    <h3 class="fw-bold">Editor:</h3>
+    <p>
+      As an editor, when you register you are assigned as an independent editor for
+      News Moose. You will be able to review an publish articles written by independent
+      journalists. As an editor you can also request to create a publisher that will be
+      approved by the News Moose admin team. To learn more about publishers, go to your
+      dashboard after resitration. You can belong to more than one publisher but note
+      that once you are linked to publishers, you can no longer review independent
+      articles.            
+    </p>    
+  </div>
+
+  <div class="row justify-content-start mb-2">
+    <div class="col-lg-4">
+      <h2 class="fw-bold">Register Here:</h2>
+      <form method="POST" action="{% url 'register' %}">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label for="username" class="form-label">Username</label>
+          <input type="text" class="form-control" id="username" name="username" value="{{ username_input }}" required>
+        </div>
+        
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" class="form-control" id="email" name="email" value="{{ email_input }}" required>
+        </div>
+        
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" class="form-control" id="password" name="password" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="conf_pword" class="form=label">Confirm Password</label>
+          <input type="password" class="form-control" id="conf_pword" name="conf_pword" required>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label d-block">Account Type</label>
+          {% for group in groups %}
+            <div class="form-check {% if not forloop.last %}mb-2{% endif %}">
+              <input class="form-check-input"
+                     type="radio"
+                     name="role_choice"
+                     id="role_{{ group.id }}"
+                     value="{{ group.id }}"
+                     {% if group.id == role_input %}checked{% endif %}
+                     required>
+              <label class="form-check-label" for="role_{{ group.id }}">
+                {{ group.name }}
+              </label>
+            </div>
+          {% endfor %}
+        </div>
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary">Register</button>
+        </div>
+      </form>
+      <div class="mt-3">
+        <p class="text-muted">
+          Already have an account? <a class="text-primary text-decoration-none fw-bold" href="{% url 'login' %}">Log in here</a>
+        </p>
+      </div>
+    </div>
+  </div>
+{% endblock %}

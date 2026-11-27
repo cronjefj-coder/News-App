@@ -1,0 +1,104 @@
+<!-- NewsMoose/templates/NewsMoose/article_form.html -->
+{% extends 'base.html' %}
+{% block title %}
+  News Moose - 
+  {% if article.pk %}
+    Edit Article
+  {% else %}
+    Create Article
+  {% endif %}
+{% endblock %}
+
+{%  block nav_link %}
+  {% if is_editor %}
+    <a class="nav-link" href="{% url 'editor_home' %}">Dashboard</a>
+  {% else %}
+    <a class="nav-link" href="{% url 'journalist_home' %}">Dashboard</a>
+  {% endif %}
+  <a class="nav-link ms-auto" href="{% url 'logout' %}">Log Out</a>
+{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center mb-2">
+    <div class="col text-center">
+      <h1 class="fw-bold">
+        {% if article.pk %}
+          Edit Article
+        {% else %}
+          Create Article
+        {% endif %}
+      </h1>
+      {% if publisher and not is_editor %}
+        <p>
+          Create or edit the article using the form below. Note that this
+          article will be published on behalf of your publisher once approved.
+          Make sure you save your work by clicking the save button below. If
+          you navigate away from this page without saving, all changes will be
+          lost.
+        </p>
+      {% elif not is_editor %}
+        <p>
+          Create or edit the article using the form below. Note that this
+          article will be published independently once approved. Make sure
+          you save your work by clicking the save button below. If you
+          navigate away from this page without saving, all changes will be
+          lost.
+        </p>
+      {% else %}
+        <p>
+          Review and make changes to the article using the form below. Once
+          you are happy with the content, you can Approve and Publish. You 
+          can also save the changes and return later to approve. Note if
+          you navigate away from this page without saving, all changes will
+          be lost.
+        </p>
+      {% endif %} 
+    </div>
+  </div>
+
+  <div class="row justify-content-start mb-2">   
+    <form method="POST" action="{% if editor_review %}{% url 'review_article' pk=article.pk %}{% elif article.pk %}{% url 'update_article' art_pk=article.pk %}{% elif publisher %}{% url 'create_article' pub_pk=publisher.pk %}{% else %}{% url 'create_article' %}{% endif %}">
+      {% csrf_token %}
+        
+      <div class="mb-3">
+        <label for="title" class="form-label">Article Title</label>
+        <input type="text" class="form-control" id="title" name="title" value="{{ article.title|default:"" }}" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="content" class="form-label">Content</label>
+        <textarea class="form-control" id="content" name="content" rows="4" required>
+          {{ article.content|default:"" }}
+        </textarea>
+      </div>
+
+      <div class="d-flex mb-2">
+        {% if editor_review %}
+          <button type="submit" class="btn btn-primary" name="action" value="save">Save Review Changes</button>
+          <button type="submit" class="btn btn-primary ms-auto" name="action" value="approve">Approve and Publish</button>
+        {% else %}
+          <button type="submit" class="btn btn-primary" name="action" value="save">
+            {% if article.pk %}
+              Save Changes
+            {% else %}
+              Create Article
+            {% endif %}
+          </button>
+          {% if article.pk %}
+            <button type="submit" class="btn btn-primary ms-auto" name="action" value="submit">Submit for Review</button>
+          {% endif %}
+        {% endif %}
+      </div>
+      <div class="d-flex mb-2">
+        {% if article.pk %}
+          <a class="btn btn-danger" href="{% url 'delete_article' pk=article.pk %}">Delete</a>
+        {% endif %}
+        <a class="btn btn-primary" href="{% if editor_review %}{% url 'editor_home' %}{% elif article.pk %}{% url 'journalist_wip' %}{% else 'journalist_home' %}{% endif %}">
+          Exit Editing
+        </a>
+      </div>     
+    </form>
+  </div>
+
+{% endblock %}
+

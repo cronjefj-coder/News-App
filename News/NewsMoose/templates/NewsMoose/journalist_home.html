@@ -1,0 +1,124 @@
+<!-- NewsMoose/templates/NewsMoose/journalist_home.html -->
+{% extends 'base.html' %}
+{% block title %}
+  News Moose - Journalist Home
+{% endblock %}
+
+{% block nav_links %}
+  <a class="nav-link active" aria-current="page" href="{% url 'journalist_home' %}">
+    Dashboard
+  </a>
+  <a class="nav-link" href="{% url 'journalist_wip' %}">Workspace</a>
+  <a class="nav-link ms-auto" href="{% url 'logout' %}">Log Out</a>
+{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-start mb-2">
+    <h1 class="fw-bold">Welcome {{ user.username }}</h1>
+    <p>
+      Welcome to your dashboard. Here you can view your articles and newsletters
+      has been independently published by you. You can also see the publishers 
+      that you are currently contracted to.<br>
+      To view your articles or newslettes that you are still busy with, navigate
+      to your workspace using the tab in the navigation bar.
+    </p>
+    <h2 class="fw-bold">Create New Content:</h2>
+    <p>
+      To create new independent content, you can click on the relevant options below.
+      If you want to create content for a publisher, navigate down to your linked
+      publishers, click on the publisher you want to create content for and you will
+      find options to create content on the publisher page.
+    </p>
+    <div class="d-flex gap-2">
+      <a class="btn btn-primary" href="{% url 'create_independent_article' %}">Create Article</a>
+      <a class="btn btn-primary" href="{% url 'create_independent_newsletter' %}">Create Newsletter</a>
+    </div>
+  </div>
+
+  <div class="row justify-content-start mb-5">
+    <h2 class="fw-bold">Your Published Articles</h2>
+  </div>
+
+  <div class="row g-4>
+    {% for article in articles %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card w-100">
+          <div class="card-body">
+            <h5 class="card-title fw-bold">
+              <a class="text-decoration-underline text-reset" href="{% url 'view_article' pk=article.pk %}">
+                {{ article.title }}
+              </a>
+            </h5>
+            <h6 class="card-subtitle mb-2 text-muted">Written By: {{ article.author.username }}</h6>
+            <p class="card-text">{{ article.content|truncatewords:25 }}</p>
+          </div>
+        </div>
+      </div>
+      
+    {% empty %}
+      <div class="col-12">
+        <div class="alert alert-info">
+          No articles available for now.
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  
+  <div class="row justify-content-start mb-5">
+    <h2 class="fw-bold">Your Published Newsletters</h2>
+  </div>
+
+  <div class="row g-4>
+    {% for newsletter in newsletters %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card w-100">
+          <div class="card-body">
+            <h5 class="card-title fw-bold">
+              <a class="text-decoration-underline text-reset" href="{% url 'view_newsletter' %}">
+                {{ newsletter.title }}
+              </a>
+            </h5>
+            <h6 class="card-subtitle mb-2 text-muted">Created By: {{ newsletter.author.username }}</h6>
+            <p class="card-text">{{ newsletter.description|truncatewords:25 }}</p>
+          </div>
+        </div>
+      </div>
+      
+    {% empty %}
+      <div class="col-12">
+        <div class="alert alert-info">
+          No newsletters available for now.
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="row justify-content-start mb-5">
+    <h2 class="fw-bold">Your Publishers</h2>
+  </div>
+
+  <div class="row g-4>
+    {% for publisher in publishers %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card w-100">
+          <div class="card-body">
+            <h5 class="card-title fw-bold">
+              <a class="text-decoration-underline text-reset" href="{% url 'view_publisher' pk=publisher.pk %}">
+                {{ publisher.name }}
+              </a>
+            </h5>
+            <p class="card-text">{{ publisher.description|truncatewords:25 }}</p>
+          </div>
+        </div>
+      </div>
+      
+    {% empty %}
+      <div class="col-12">
+        <div class="alert alert-info">
+          No publishers available for now.
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  
+{% endblock %}
