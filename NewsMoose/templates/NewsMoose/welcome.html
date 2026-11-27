@@ -1,0 +1,86 @@
+<!-- NewsMoose/templates/NewsMoose/welcome.html -->
+{% extends 'base.html' %}
+
+{% block title %}
+  News Moose - Welcome
+{% endblock %}
+
+{% block nav_links %}
+  <a class="nav-link active" aria-current="page" href="{% url "welcome" %}">
+    Home
+  </a>
+  <a class="nav-link" href="{% url "login" %}">Log In</a>
+  <a class="nav-link" href="{% url "register" %}">Register</a>
+{% endblock %}
+
+{% block content %}
+  <div class="row mt-2 mb-2">
+    <h1 class="fw-bold">Welcome to News Moose.</h1>
+    <p>
+      News Moose offers you articles and newsletters from various journalists
+      and publishers about the latest news in the world from the latest sport
+      events, entertainment, economics and headline stories. Previews of our
+      latest stories are shown below. To view the full articles or newsletters,
+      please login or register if you do not already have an account. Details 
+      of more app features are given on the registration page.
+    </p>
+  </div>
+  <div class="row justify-content-start mb-5">
+    <h1>Latest Stories:</h1>
+  </div>
+
+  <div class="row g-4 border-bottom pb-4">
+    {% for article in articles %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card w-100">
+	  <div class="card-body">
+	    <h5 class="card-title fw-bold">{{ article.title }}</h5>
+            <h6 class="card-subtitle mb-2 text-muted">{{ article.author.username }}</h6>
+            <p class="card-text">{{ article.content|truncatewords:25 }}</p>
+	  </div>	
+	</div>        
+      </div>
+    
+    {% empty %}
+      <div class="col-12">
+        <div class="alert alert-info">
+          No articles available for now.
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  
+  <div class="row justify-content-start mb-5">
+    <h1>Latest Newsletters:</h1>
+  </div>
+ 
+  <div class="row g-4 border-bottom pb-4">
+    {% for newsletter in newsletters %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card w-100">
+	  <div class="card-body">
+	    <h5 class="card-title fw-bold">{{ newsletter.title }}</h5>
+            <h6 class="card-subtitle mb-2 text-muted">{{ newsletter.author.username }}</h6>
+            <p class="card-text">{{ newsletter.description|truncatewords:25 }}</p>
+	  </div>	
+	</div>        
+      </div>
+    
+    {% empty %}
+      <div class="col-12">
+        <div class="alert alert-info">
+          No newletters available for now.
+        </div>
+      </div>
+    {% endfor %}
+  </div> 
+  
+  <div class="row justify-content-start mt-2">
+    <p>If you want to read the full articles or newsletters, 
+       <a class="text-primary text-decoration-none fw-bold" href="{% url 'login' %}"> Log in </a>
+       or 
+       <a class="text-primary text-decoration-none fw-bold" href="{% url 'register' %}"> Register.</a>
+    </p>
+  </div>
+
+{% endblock %}

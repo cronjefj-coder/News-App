@@ -1,0 +1,67 @@
+<!-- NewsMoose/templates/NewsMoose/newsletters_detail_reader.html -->
+{% extends 'base.html' %}
+{% block title %}
+  News Moose - Newsletter
+{% endblock %}
+
+{% block nav_links %}
+  {% if is_reader %}
+    <a class="nav-link" href="{% url 'reader_home' %}">Dashboard</a>
+  {% elif is_editor %}
+    <a class="nav-link" href="{% url 'editor_home' %}">Dashboard</a>
+  {% else %}
+    <a class="nav-link" href="{% url 'journalist_home' %}">Dashboard</a>
+  {% endif %}
+  <a class="nav-link ms-auto" href="{% url 'logout' %}">Log Out</a>
+{% endblock %}
+
+{% block content %}
+  {% if not is_reader %}
+    <div class="row justify-content-center mb-2">
+      <div class="col-6 d-flex">
+        <p class="text-muted">
+          If you no longer want this newletter to appear on the News Moose app,
+          either due to age or relevance or any other reason, you can delete
+          the newsletter from the app.
+        </p>
+        <a class="btn btn-danger mb-2" href="{% url 'delete_newsletter' pk=newsletter.pk %}">Delete</a>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="row justify-content-center border-bottom border-secondary pb-2 mb-2">
+    <div class="col-6 d-flex">
+      <h1 class="fw-bold" id="main_heading">{{ newsletter.title }}</h1>
+      <h3 class="fw-bold text-muted">Created By: {{ newsletter.author.username }}</h3>
+      {% if newsletter.publisher %}
+        <h3 class="fw-bold text-muted">Published By: {{ newsletter.publisher.name }}</h3>
+      {% endif %}
+      <h3>{{ newsletter.created_at|date: "d M Y" }}</h3>
+      <p>{{ newsletter.description }}</p>
+      <h2 class="fw-bold">Contents:</h2>
+      {% for article in newsletter.articles.all %}
+        <a class="text-decoration-underline text-reset" href="#article - {{ article.id }}">
+          {{ article.title }}
+        </a>
+      {% empty %}
+        <div class="alert alert-info">
+          No articles added to newsletter.
+        </div>
+      {% endfor %}      
+    </div>
+  </div>
+  
+  {% for article in newsletter.articles.all %}
+    <div class="row justify-content-center border-bottom border-secondary pb-2 mb-2">
+      <div class="col-6 d-flex">
+        <h1 class="fw-bold" id="article - {{ article.id }}">{{ article.title }}</h1>
+        <h3 class="fw-bold text-muted">Written By: {{ article.author.username }}</h3>
+        <p>{{ article.content }}</p>
+	<a class="text-decoration-bold text-reset text-primary" href="#main_heading">
+          Back to Top
+        </a>
+      </div>
+    </div>
+  {% empty %}
+  {% endfor %}
+{% endblock %}

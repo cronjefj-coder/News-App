@@ -1,0 +1,68 @@
+<!-- NewsMoose/templates/NewsMoose/subscriptions.html -->
+{% extends 'base.html' %}
+{% block title %}
+  News Moose - Subscriptions
+{% endblock %}
+
+{% block nav_links %}
+  <a class="nav-link" href="{% url 'reader_home' %}">Dashboard</a>
+  <a class="nav-link active" aria-current="page" href="{% url 'subscriptions' %}">
+    Subscriptions
+  </a>
+  <a class="nav-link ms-auto" href="{% url 'logout' %}">Log Out</a>
+{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-start mb-2">
+    <h1 class="fw-bold">Subscriptions</h1>
+    <p>
+      Listed below are the subscriptions that you currently own. You can unsubscribe
+      by clicking on the remove button next to the name you want to unsubscribe from.
+    </p>    
+  </div>
+  
+  <div class="row justify-content-start mb-2">
+    <h2 class="fw-bold">Journalist Subscriptions:</h2>
+    {% for journalist in journalist_subs %}
+      <li class="d-flex align-items-center gap-2 mb-2">
+        <span>{{ journalist.username }}</span>
+        <form method="POST" action="{% url 'unsubscribe' 'journalist' pk=journalist.pk }%">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Do you want to unsubscribe from this journalist?');">
+            Unsubscribe
+          </button>
+        </form>
+      </li>
+
+    {% empty %}
+      <div class="col-12">
+        <div class="alert alert-info">
+          You currently have no subscriptions to journalists.
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="row justify-content-start mb-2">
+    <h2 class="fw-bold">Publisher Subscriptions:</h2>
+    {% for publisher in publisher_subs %}
+      <li class="d-flex align-items-center gap-2 mb-2">
+        <span>{{ publisher.name }}</span>
+        <form method="POST" action="{% url 'unsubscribe' 'publisher' pk=publisher.pk }%">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Do you want to unsubscribe from this publisher?');">
+            Unsubscribe
+          </button>
+        </form>
+      </li>
+
+    {% empty %}
+      <div class="col-12">
+        <div class="alert alert-info">
+          You currently have no subscriptions to publishers.
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+{% endblock %}
