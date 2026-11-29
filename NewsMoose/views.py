@@ -386,7 +386,7 @@ def reader_unsubscribe(request, sub_type, pk):
                 request,
                 f"Unsubscribed from {journalist.username}."
             )
-        elif sub_type == 'piblisher':
+        elif sub_type == 'publisher':
             publisher = get_object_or_404(Publisher, pk=pk)
             request.user.publisher_subscriptions.remove(publisher)
             messages.success(
@@ -426,7 +426,7 @@ def view_article(request, pk):
     is_journalist = user.groups.filter(name='Journalist').exists()
 
     if request.method == 'POST':
-        user.journalis_subscriptions.add(article.author)
+        user.journalist_subscriptions.add(article.author)
         messages.success(
             request,
             f"You have subscirbed to {article.author.username}."
@@ -593,7 +593,7 @@ def editor_home(request):
 
         editor_role = 'publisher'
         # Fetch publishers managed by user
-        mangaged_pubs = Publisher.objects.filter(manager=user)
+        managed_pubs = Publisher.objects.filter(manager=user)
 
     else:
         articles = Article.objects.filter(
@@ -604,11 +604,12 @@ def editor_home(request):
 
         newsletters = Newsletter.objects.filter(
             publisher__isnull=True,
-            approced=False,
+            approved=False,
             status='PENDING'
         ).order_by('-created_at')
 
         editor_role = 'independent'
+        managed_pubs = None
 
     claimed_articles = Article.objects.filter(
         editor=user,
@@ -667,8 +668,9 @@ def create_publisher(request):
         new_publisher = Publisher(
             name=name,
             description=description,
-            manager=user)
+            manager=user)        
         new_publisher.save()
+        new_publisher.editors.add(user)
         messages.success(request, "Publisher created successfully.")
 
         return redirect('view_publisher', pk=new_publisher.pk)
@@ -714,8 +716,8 @@ def update_publisher(request, pk):
             return redirect('editor_home')
 
         else:
-            user_role = request.object.get('user_role')
-            user_pk = request.object.get('user_pk')
+            user_role = request.POST.get('user_role')
+            user_pk = request.POST.get('user_pk')
 
             if user_role == 'editor':
                 group = 'Editor'
@@ -723,7 +725,7 @@ def update_publisher(request, pk):
 
             elif user_role == 'journalist':
                 group = 'Journalist'
-                relation = publisher.journalist
+                relation = publisher.journalists
 
             user_selected = get_object_or_404(
                 User,
@@ -833,7 +835,7 @@ def journalist_home(request):
         publisher__isnull=True
     ).order_by('-created_at')
 
-    publishers = Publisher.objects.filter(journalists=user, approved=True)
+    publishers = Publisher.objects.filter(journalists=user)
 
     context = {
         'articles': articles,
@@ -1248,7 +1250,7 @@ def update_newsletter(request, pk):
             newsletter.save()
             return redirect('journalist_wip')
 
-        else:
+        elif action in ['add', 'remove']:
             art_pk = request.POST.get('art_pk')
             selected_article = get_object_or_404(articles, pk=art_pk)
 
@@ -1265,7 +1267,7 @@ def update_newsletter(request, pk):
     )
 
     available_articles = articles.exclude(
-        pk__in=newletter.articles.values('pk')
+        pk__in=newsletter.articles.values('pk')
     )
 
     context = {
@@ -1375,10 +1377,10 @@ def review_newsletter(request, pk):
         )
 
         # Fetch articles in newsletter
-        articles = newsletters.articles.all()
+        articles = newsletter.articles.all()
 
         if action == 'remove':
-            art_pk = request.POST.get('ark_pk')
+            art_pk = request.POST.get('art_pk')
             selected_article = get_object_or_404(
                 newsletter.articles,
                 pk=art_pk
@@ -1389,7 +1391,7 @@ def review_newsletter(request, pk):
             return redirect('review_newsletter', pk=newsletter.pk)
 
         if action == 'save' or action == 'approve':
-            newletter.title = request.POST.get('title')
+            newsletter.title = request.POST.get('title')
             newsletter.description = request.POST.get('description')
 
             if not newsletter.title or not newsletter.description:
@@ -1408,6 +1410,7 @@ def review_newsletter(request, pk):
                 return redirect('editor_home')
 
     newsletter = get_object_or_404(Newsletter, pk=pk, editor=user)
+    articles = newsletter.articles.all()
     context = {
         'newsletter': newsletter,
         'articles': articles,

@@ -37,7 +37,7 @@
       {% csrf_token %}
       <div class="mb-3">
         <label for="name" class="form-label">Publisher Name</label>
-        <input type="text" class="form-control" id="name" name="name" value="{{ publisher.name|default:"" }}" required>
+        <input type="text" class="form-control" id="name" name="name" value="{{ publisher.name|default:'' }}" required>
       </div>
     
       <div class="mb-3">
@@ -50,11 +50,11 @@
       <div class="d-flex">
         {% if publisher.pk %}
           <button type="submit" class="btn btn-primary" name="action" value="save">Save</button>
-          <a class="btn btn-danger ms-auto" href="{% url 'delete_publisher' %}">Delete</a>
+          <a class="btn btn-danger ms-auto" href="{% url 'delete_publisher' pk=publisher.pk %}">Delete</a>
         {% else %}
-          <button type"submit" class="btn btn-primary" name="action" value="save">Create</button>
+          <button type="submit" class="btn btn-primary" name="action" value="save">Create</button>
         {% endif %}
-        <a class="btn btn-primary" href="{% url 'editor_home' %}">Cancel</button>
+        <a class="btn btn-primary ms-2" href="{% url 'editor_home' %}">Cancel</a>
       </div>
     </form>
   </div>
@@ -66,7 +66,7 @@
         <span>{{ editor.username }}</span>
         <form method="POST" class="ms-2">
           {% csrf_token %}
-          <input type="hidden" name="user_role" vlaue="editor">
+          <input type="hidden" name="user_role" value="editor">
           <input type="hidden" name="user_pk" value="{{ editor.pk }}">
           <button type="submit" class="btn btn-danger btn-sm" name="action" value="remove">Remove</button>
         </form>
@@ -99,7 +99,7 @@
         <span>{{ journalist.username }}</span>
         <form method="POST" class="ms-2">
           {% csrf_token %}
-          <input type="hidden" name="user_role" vlaue="journalist">
+          <input type="hidden" name="user_role" value="journalist">
           <input type="hidden" name="user_pk" value="{{ journalist.pk }}">
           <button type="submit" class="btn btn-danger btn-sm" name="action" value="remove">Remove</button>
         </form>
@@ -127,6 +127,6 @@
         </div>
       {% endfor %}
     </div>
-
+  {% endif %}
 {% endblock %}
   

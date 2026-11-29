@@ -18,7 +18,7 @@
       <p>
         This is the editor's dashboard. Here you can view all the publishers that
         you are linked to. If you want to register your own publisher, you can do
-        so by clicking the 'request publisher' button. Articles from your current 
+        so by clicking the 'create publisher' button. Articles from your current 
         publishers that require reviews are shown below as well as articles that
         are currently under review by you.<br>
         Newsletters that are currently being edited by journalists from your
@@ -28,7 +28,7 @@
       <p>
         This is the editor's dashboard. You are currently an independent editor
         for News Moose. If you want to register your own publisher, you can do
-	so by clicking on the 'request publisher' button.<br>
+	so by clicking on the 'create publisher' button.<br>
 	Articles from independent journalists that require reviews are shown
         below as well as articles that are currently under review by you.
       </p>
@@ -39,9 +39,11 @@
     <div class="row justify-content-start mb-2">
       <h2 class="fw-bold">Your publishers</h2>
       <p>Click below to create a new publisher.</p>
-      <a class="btn btn-primary mt-2 mb-2" href="{% url 'create_publisher' %}">
-        Create Publisher
-      </a>
+      <div class="col">
+        <a class="btn btn-primary mt-2 mb-2" href="{% url 'create_publisher' %}">
+          Create Publisher
+        </a>  
+      </div>      
       <h2 class="fw-bold">Publishers You Are Assigned To</h2>
     </div>
 
@@ -62,7 +64,7 @@
       {% endfor %}
     </div>
 
-    <div class="row justify-content-start mb-2>
+    <div class="row justify-content-start mb-2">
       <h2 class="fw-bold">Publishers You Are Managing</h2>
     </div>
 
@@ -80,9 +82,24 @@
             </div>
           </div>
         </div>
+      {% empty %}
+        <div class="col-12">
+          <div class="alert alert-info">
+            You are not managing any publishers
+          </div>
+        </div>
       {% endfor %}
     </div>
-    
+  {% else %}
+    <div class="row justify-content-start mb-2">
+      <h1 class="fw-bold">Become a Publisher</h1>
+      <p>Click below to bocome a publisher</p>
+      <div class="col">
+        <a class="btn btn-primary mt-2 mb-2" href="{% url 'create_publisher' %}">
+          Create Publisher
+        </a>     
+      </div>
+    </div>    
   {% endif %}
 
   <div class="row justify-content-start mb-2">
@@ -100,6 +117,7 @@
             {% endif %}
             <p class="card-text">{{ article.content|truncatewords:25 }}</p>
             <form method="POST" action="{% url 'review_article' pk=article.pk %}">
+              {% csrf_token %}
               <button type="submit" class="btn btn-primary" name="action" value="claim">
                 Accept for Review
               </button>
@@ -162,6 +180,7 @@
             {% endif %}
             <p class="card-text">{{ newsletter.description|truncatewords:25 }}</p>
             <form method="POST" action="{% url 'review_newsletter' pk=newsletter.pk %}">
+              {% csrf_token %}
               <button type="submit" class="btn btn-primary" name="action" value="claim">
                 Accept for Review
               </button>

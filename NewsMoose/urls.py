@@ -86,14 +86,14 @@ urlpatterns = [
 
     # Create publisher article path
     path(
-        "publisher/<int:pk>/article/create/",
+        "publisher/<int:pub_pk>/article/create/",
         views.create_article,
         name="create_publisher_article"
     ),
     
     # Update article path
     path(
-        "article/<int:pk>/edit/",
+        "article/<int:art_pk>/edit/",
         views.update_article,
         name="update_article"
     ),
@@ -121,7 +121,7 @@ urlpatterns = [
 
     # Create publisher newsletter path
     path(
-        "publisher/<int:pk>/newsletter/create/",
+        "publisher/<int:pub_pk>/newsletter/create/",
         views.create_newsletter,
         name="create_publisher_newsletter"
     ),
@@ -142,7 +142,7 @@ urlpatterns = [
 
     # Review and approve newsletter path
     path(
-        "newsletter/<int:pk>/editor_newletter_review",
+        "newsletter/<int:pk>/editor_newsletter_review",
         views.review_newsletter,
         name="review_newsletter"
     ),

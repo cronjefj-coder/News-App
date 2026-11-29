@@ -57,19 +57,17 @@
   </div>
 
   <div class="row justify-content-start mb-2">   
-    <form method="POST" action="{% if editor_review %}{% url 'review_article' pk=article.pk %}{% elif article.pk %}{% url 'update_article' art_pk=article.pk %}{% elif publisher %}{% url 'create_article' pub_pk=publisher.pk %}{% else %}{% url 'create_article' %}{% endif %}">
+    <form method="POST" action="{% if editor_review %}{% url 'review_article' pk=article.pk %}{% elif article.pk %}{% url 'update_article' art_pk=article.pk %}{% elif publisher %}{% url 'create_publisher_article' pub_pk=publisher.pk %}{% else %}{% url 'create_independent_article' %}{% endif %}">
       {% csrf_token %}
         
       <div class="mb-3">
         <label for="title" class="form-label">Article Title</label>
-        <input type="text" class="form-control" id="title" name="title" value="{{ article.title|default:"" }}" required>
+        <input type="text" class="form-control" id="title" name="title" value="{{ article.title|default:'' }}" required>
       </div>
 
       <div class="mb-3">
         <label for="content" class="form-label">Content</label>
-        <textarea class="form-control" id="content" name="content" rows="4" required>
-          {{ article.content|default:"" }}
-        </textarea>
+        <textarea class="form-control" id="content" name="content" rows="4" required>{{ article.content|default:"" }}</textarea>
       </div>
 
       <div class="d-flex mb-2">
@@ -93,7 +91,7 @@
         {% if article.pk %}
           <a class="btn btn-danger" href="{% url 'delete_article' pk=article.pk %}">Delete</a>
         {% endif %}
-        <a class="btn btn-primary" href="{% if editor_review %}{% url 'editor_home' %}{% elif article.pk %}{% url 'journalist_wip' %}{% else 'journalist_home' %}{% endif %}">
+        <a class="btn btn-primary ms-2" href="{% if editor_review %}{% url 'editor_home' %}{% elif article.pk %}{% url 'journalist_wip' %}{% else %}{% url 'journalist_home' %}{% endif %}">
           Exit Editing
         </a>
       </div>     

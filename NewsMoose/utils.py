@@ -7,6 +7,7 @@ from hashlib import sha1
 from django.core.mail import EmailMessage
 from django.contrib.auth import get_user_model
 from django.template.loader import render_to_string
+from email import policy
 
 
 def gen_reset_url(user):
@@ -116,6 +117,7 @@ def email_article(article):
         body = render_to_string("emails/article_email.txt", context)
 
         email = EmailMessage(subject, body, domain_email, [user_email])
+        email.policy = policy.default.clone(cte_type='8bit')
 
         email.send()
         

@@ -36,11 +36,11 @@
     </div>
   {% elif is_manager %}
     <div class="row justify-content-start mb-2">
-      <div class="col-6 d-flex">
+      <div class="col-6 d-flex flex-column align-items-start">
         <p class="text-muted">
-          Click below if you want to make changes to the publisher.
+          Click below if you want to make changes to the publisher.<br>
         </p>
-        <a class="btn btn-primary" href="{% url update_publisher' pk=publisher.pk %}">
+        <a class="btn btn-primary mb-2" href="{% url 'update_publisher' pk=publisher.pk %}">
           Manage Publisher
         </a>
       </div>
@@ -49,8 +49,8 @@
     <div class="row justify content-start mb-2">
       <p>To create content for the publisher, choose options below:</p>
       <div class="d-flext gap-2">
-        <a class="btn btn-primary" href="{% url 'create_publisher_article' pk=publisher.pk %}">Create Article</a>
-        <a class="btn btn-primary" href="{% url 'create_publisher_newsletter' pk=publisher.pk %}">Create Newsletter</a>
+        <a class="btn btn-primary" href="{% url 'create_publisher_article' pub_pk=publisher.pk %}">Create Article</a>
+        <a class="btn btn-primary" href="{% url 'create_publisher_newsletter' pub_pk=publisher.pk %}">Create Newsletter</a>
       </div>
     </div>
   {% endif %}
@@ -66,15 +66,15 @@
           Back to Dashboard
         </a>
       {% else %}
-        <a class="btn btn-primary mb-2" href="{% url 'jourmalist_home' %}">
+        <a class="btn btn-primary mb-2" href="{% url 'journalist_home' %}">
           Back to Dashboard
         </a>
       {% endif %}
     </div>
   </div>
 
-  <div class="row justify-content-start mb-2>
-    <h1 class="fw-bold">{{ publisher.name }}<h1>
+  <div class="row justify-content-start mb-2">
+    <h1 class="fw-bold">{{ publisher.name }}</h1>
     <p>{{ publisher.description }}</p>
     <h2 class="fw-bold">Published Articles</h2>
   </div>
@@ -105,7 +105,11 @@
     {% endfor %}
   </div>
 
-  <div class="row g-4>
+  <div class="row justify-content-start mb-2">
+    <h2 class="fw-bold">Published Newsletters</h2>
+  </div>
+
+  <div class="row g-4">
     {% for newsletter in newsletters %}
       <div class="col-md-6 col-lg-4">
         <div class="card w-100">

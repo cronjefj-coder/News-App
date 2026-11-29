@@ -18,7 +18,7 @@
 {% block content %}
   {% if is_reader %}
     <div class="row justify-content-center mb-2">
-      <div class="col-6 d-flex">
+      <div class="col-6 d-flex flex-column">
         {% if not is_subscribed %}
           <p class="text-muted">
             If you like the content from this journalist, why not subscribe
@@ -36,7 +36,7 @@
     </div>
   {% else %}
     <div class="row justify-content-center mb-2">
-      <div class="col-6 d-flex">
+      <div class="col-6 d-flex flex-column">
         <p class="text-muted">
           If you no longer want this article to appear on the News Moose app,
           either due to age or relevance or any other reason, you can delete
@@ -48,13 +48,13 @@
   {% endif %}
 
   <div class="row justify-content-center mb-2">
-    <div class="col-6 d-flex>
+    <div class="col-6 d-flex flex-column">
       <h1 class="fw-bold">{{ article.title }}</h1>
       {% if article.publisher %}
         <h3 class="fw-bold text-muted">Published By: {{ article.publisher.name }}</h3>
       {% endif %}
       <h3 class="fw-bold text-muted">Written By: {{ article.author.username }}</h3>
-      <h3>Date written: {{ article.created_at|date: "d M Y" }}</h3>
+      <h3>Date written: {{ article.created_at|date:"d M Y" }}</h3>
       <p>{{ article.content }}</p>
     </div>
   </div>

@@ -18,7 +18,7 @@
 {% block content %}
   {% if not is_reader %}
     <div class="row justify-content-center mb-2">
-      <div class="col-6 d-flex">
+      <div class="col-6 d-flex flex-column">
         <p class="text-muted">
           If you no longer want this newletter to appear on the News Moose app,
           either due to age or relevance or any other reason, you can delete
@@ -30,17 +30,17 @@
   {% endif %}
 
   <div class="row justify-content-center border-bottom border-secondary pb-2 mb-2">
-    <div class="col-6 d-flex">
+    <div class="col-6 d-flex flex-column">
       <h1 class="fw-bold" id="main_heading">{{ newsletter.title }}</h1>
       <h3 class="fw-bold text-muted">Created By: {{ newsletter.author.username }}</h3>
       {% if newsletter.publisher %}
         <h3 class="fw-bold text-muted">Published By: {{ newsletter.publisher.name }}</h3>
       {% endif %}
-      <h3>{{ newsletter.created_at|date: "d M Y" }}</h3>
+      <h3>{{ newsletter.created_at|date:"d M Y" }}</h3>
       <p>{{ newsletter.description }}</p>
       <h2 class="fw-bold">Contents:</h2>
       {% for article in newsletter.articles.all %}
-        <a class="text-decoration-underline text-reset" href="#article - {{ article.id }}">
+        <a class="text-decoration-underline text-reset" href="#article-{{ article.id }}">
           {{ article.title }}
         </a>
       {% empty %}
@@ -53,11 +53,11 @@
   
   {% for article in newsletter.articles.all %}
     <div class="row justify-content-center border-bottom border-secondary pb-2 mb-2">
-      <div class="col-6 d-flex">
-        <h1 class="fw-bold" id="article - {{ article.id }}">{{ article.title }}</h1>
+      <div class="col-6 d-flex flex-column">
+        <h1 class="fw-bold" id="article-{{ article.id }}">{{ article.title }}</h1>
         <h3 class="fw-bold text-muted">Written By: {{ article.author.username }}</h3>
         <p>{{ article.content }}</p>
-	<a class="text-decoration-bold text-reset text-primary" href="#main_heading">
+	<a class="text-decoration-none fw-bold text-primary" href="#main_heading">
           Back to Top
         </a>
       </div>

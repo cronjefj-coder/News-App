@@ -14,7 +14,7 @@
 
 {% block content %}
   <div class="row justify-content-start mb-2">
-    <h1 class-"fw-bold">Work in Progress</h1>
+    <h1 class="fw-bold">Work in Progress</h1>
     <p>
       Here are all your articles that is still in draft status. To edit or submit
       an article, click on the article title which will open the edit page. On 
@@ -60,7 +60,7 @@
         <div class="card w-100">
           <div class="card-body">
             <h5 class="card-title fw-bold">
-              <a class="text-decoration-underline text-reset" href="{% url 'update newsletter' pk=newsletter.pk %}">
+              <a class="text-decoration-underline text-reset" href="{% url 'update_newsletter' pk=newsletter.pk %}">
                 {{ newsletter.title }}
               </a>
             </h5>

@@ -19,8 +19,8 @@
 {% endblock %}
 
 {% block content %}
-  <div class="row justify-content-center mb-2">
-    <div class="col text-center">
+  <div class="row justify-content-start mb-2">
+    <div class="col">
       <h1 class="fw-bold">
         {% if newsletter.pk %}
           Edit Newsletter
@@ -59,19 +59,17 @@
   </div>
   
   <div class="row justify-content-start mb-2">
-    <form method="POST" action="{% if editor_review %}{% url 'review_newsletter' pk=newsletter.pk %}{% elif newsletter.pk %}{% url 'update_newsletter' pk=newsletter.pk %}{% elif publisher %}{% url 'create_newsletter' pub_pk=publisher.pk %}{% else %}{% url 'create_newsletter' %}{% endif %}">
+    <form method="POST" action="{% if editor_review %}{% url 'review_newsletter' pk=newsletter.pk %}{% elif newsletter.pk %}{% url 'update_newsletter' pk=newsletter.pk %}{% elif publisher %}{% url 'create_publisher_newsletter' pub_pk=publisher.pk %}{% else %}{% url 'create_independent_newsletter' %}{% endif %}">
       {% csrf_token %}
 
       <div class="mb-3">
         <label for="title" class="form-label">Newsletter Title</label>
-        <input type="text" class="form-control" id="title" name="title" value="{{ newsletter.title|default:"" }}" required>
+        <input type="text" class="form-control" id="title" name="title" value="{{ newsletter.title|default:'' }}" required>
       </div>
       
       <div class="mb-3">
         <label for="description" class="form-label">Description</label>
-        <textarea class="form-control" id="description" name="description" rows="4" required>
-          {{ newletter.description|default:"" }}
-        </textarea>
+        <textarea class="form-control" id="description" name="description" rows="4" required>{{ newsletter.description|default:"" }}</textarea>
       </div>
 
       <div class="d-flex mb-2">
@@ -95,11 +93,11 @@
         {% if newsletter.pk %}
           <a class="btn btn-danger" href="{% url 'delete_newsletter' pk=newsletter.pk %}">Delete</a>
         {% endif %}
-        <a class="btn btn-primary" href="{% if editor_review %}{% url 'editor_home' %}{% elif newsletter.pk %}{% url 'journalist_wip' %}{% else %}{% url 'journalist_home' %}{% endif %}">
+        <a class="btn btn-primary ms-2" href="{% if editor_review %}{% url 'editor_home' %}{% elif newsletter.pk %}{% url 'journalist_wip' %}{% else %}{% url 'journalist_home' %}{% endif %}">
           Exit Editing
         </a>
       </div>
-    </from>
+    </form>
   </div>
 
   {% if editor_review %}
@@ -110,7 +108,7 @@
           <div class="card w-100">
             <div class="card-body">
               <h5 class="card-title fw-bold">{{ article.title }}</h5>
-              <p class="card-text">{{ article.content|turncatewords:25 }}</p>
+              <p class="card-text">{{ article.content|truncatewords:25 }}</p>
               <form method="POST">
 	        {% csrf_token %}
                 <input type="hidden" name="art_pk" value="{{ article.pk }}">
@@ -136,10 +134,11 @@
         <div class="col-md-6 col-lg-4">
           <div class="card w-100">
             <div class="card-body">
-              <h5 class="card-title fw-bold">{{ article.title }}</5>
+              <h5 class="card-title fw-bold">{{ article.title }}</h5>
               <p class="card-text">{{ article.content|truncatewords:25 }}</p>
               <form method="POST">
                 {% csrf_token %}
+                <input type="hidden" name="art_pk" value="{{ article.pk }}">
                 <button type="submit" class="btn btn-danger" name="action" value="remove">
                   Remove Article
                 </button>
@@ -163,6 +162,7 @@
               <p class="card-text">{{ article.content|truncatewords:25 }}</p>
               <form method="POST">
                 {% csrf_token %}
+                <input type="hidden" name="art_pk" value="{{ article.pk }}">
                 <button type="submit" class="btn btn-primary" name="action" value="add">
                   Add Article
                 </button>
@@ -178,4 +178,5 @@
         </div>
       {% endfor %}
     </div>
+  {% endif %}
 {% endblock %}
