@@ -33,7 +33,7 @@ class RegisterUserSerializer(serializers.ModelSerializer):
     )
     conf_pword = serializers.Charfield(
         write_only=True,
-        style={'input_type':'password'}
+        style={'input_type': 'password'}
     )
     role_id = serializers.ChoiceField(
         choices=['Reader', 'Editor', 'Journalist'],
@@ -110,9 +110,40 @@ class UserSerializer(serializers.Modelserializer):
         read_only_fields = fields
 
 
+class ArticleSerializer(serializers.Modelserializer):
+    '''
+    Serializer for Article model for use in API.
 
-            
+    Fields:
+    - author_name: To display author name.
+    - publisher_name: To display publisher name.
 
+    Meta:
+    - fields: All required fields for the Article model.
+    - read-only_fields: Fields presented as read_only data.
+    '''
+    author = serializers.SlugRelatedField(
+        read_only=True,
+        slug_field='username'
+    )
+    publisher = serializers.SlugRelatedField(
+        read_only=True,
+        slug_field='name'
+    )
 
+    class Meta:
+        fields = [
+            'id',
+            'title',
+            'created_at',
+            'author',
+            'publisher',
+            'content'
+        ]
 
-
+        read_only_fields = [
+            'id',
+            'created_at',
+            'author',
+            'publisher'
+        ]
