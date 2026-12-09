@@ -38,11 +38,19 @@ python -m pip install -r requirements.txt
 
 3. **Database update:**
 
-Run ```python manage.py migrate``` to ensure the database is up to date.
+Run
+```cmd
+python manage.py migrate
+```
+to ensure the database is up to date.
 
 4. **Group setup:**
 
-After you have updated the database, run ```python manage.py setup_group``` to create and setup the groups and permissions.
+After you have updated the database, run
+```cmd
+python manage.py setup_group
+```
+to create and setup the groups and permissions.
 
 5. **Admin superuser:**
 
