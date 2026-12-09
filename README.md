@@ -54,11 +54,18 @@ to create and setup the groups and permissions.
 
 5. **Admin superuser:**
 
-If you want access to the Django administration section of the application, you will have to create an admin superuser by running ```python manage.py createsuperuser```.
+If you want access to the Django administration section of the application, you will have to create an admin superuser by running
+```cmd
+python manage.py createsuperuser
+```
 
 6. **Run the application:**
 
-To run the application use the command ```python manage.py runserver```. This will start the local server http://127.0.0.1:8000/. You can open your preferred browser and navigate to the server url. NOTE to access Django admin, add 'admin/' to the back of the server url.
+To run the application use the command 
+```cmd
+python manage.py runserver
+```
+This will start the local server http://127.0.0.1:8000/. You can open your preferred browser and navigate to the server url. NOTE to access Django admin, add 'admin/' to the back of the server url.
 
 ## Application Features:
 
