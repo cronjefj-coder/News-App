@@ -1,0 +1,132 @@
+<!-- NewsMoose/templates/NewsMoose/publisher_form.html -->
+{% extends 'base.html' %}
+{% block title %}
+  {% if publisher.pk %}
+    News Moose - Create Publisher
+  {% else %}
+    News Moose - Manage Publisher
+  {% endif %}
+{% endblock %}
+
+{% block nav_links %}
+  <a class="nav-link" href="{% url 'editor_home' %}">Dashboard</a>
+  <a class="nav-link ms-auto" href="{% url 'logout' %}">Log Out</a>
+{% endblock %}
+
+{% block content %}
+  <div class=row justify-content-start mb-2>
+    {% if publisher.pk %}
+      <h1 class="fw-bold">Manage Publisher</h1>
+      <p>
+        Management functions include changing of the name and description
+        as well as adding or removing staff members. Your staff members
+        include journalists and editors.
+      </p>
+    {% else %}
+      <h1 class="fw-bold">Create Publisher</h1>
+      <p>
+        Fill in the details below to create your publisher. All fields are
+        required. Note that to add staff members first create the publisher
+        then the option to add or remove staff members will be available.
+      </p>
+    {% endif %}
+  </div>
+  
+  <div class="row justify-content-start mb-2">
+    <form method="POST" action="{% if publisher.pk %}{% url 'update_publisher' pk=publisher.pk %}{% else %}{% url 'create_publisher' %}{% endif %}">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label for="name" class="form-label">Publisher Name</label>
+        <input type="text" class="form-control" id="name" name="name" value="{{ publisher.name|default:'' }}" required>
+      </div>
+    
+      <div class="mb-3">
+        <label for="description" class="form-label">Publisher Description</label>
+        <textarea class="form-control" id="description" name="description" rows="4" required>
+          {{ publisher.description|default:"" }}
+        </textarea>
+      </div>
+
+      <div class="d-flex">
+        {% if publisher.pk %}
+          <button type="submit" class="btn btn-primary" name="action" value="save">Save</button>
+          <a class="btn btn-danger ms-auto" href="{% url 'delete_publisher' pk=publisher.pk %}">Delete</a>
+        {% else %}
+          <button type="submit" class="btn btn-primary" name="action" value="save">Create</button>
+        {% endif %}
+        <a class="btn btn-primary ms-2" href="{% url 'editor_home' %}">Cancel</a>
+      </div>
+    </form>
+  </div>
+  
+  {% if publisher.pk %}
+    <div class="row justify-content-start mb-2">
+      <h2 class="fw-bold">Current Publisher Editors</h2>
+      {% for editor in pub_editors %}
+        <span>{{ editor.username }}</span>
+        <form method="POST" class="ms-2">
+          {% csrf_token %}
+          <input type="hidden" name="user_role" value="editor">
+          <input type="hidden" name="user_pk" value="{{ editor.pk }}">
+          <button type="submit" class="btn btn-danger btn-sm" name="action" value="remove">Remove</button>
+        </form>
+      {% empty %}
+        <div class="col-12">
+          <div class="alert alert-info">
+            No editors assigned to publisher.
+          </div>
+        </div>
+      {% endfor %}
+      <h2 class="fw-bold">Available Editors To Assign</h2>
+      {% for editor in editors %}
+        <span>{{ editor.username }}</span>
+        <form method="POST" class="mb-2">
+          {% csrf_token %}
+          <input type="hidden" name="user_role" value="editor">
+          <input type="hidden" name="user_pk" value="{{ editor.pk }}">
+          <button type="submit" class="btn btn-primary btn-sm" name="action" value="add">Add</button>
+        </form>
+      {% empty %}
+        <div class="col-12">
+          <div class="alert alert-info">
+            No editors avaiable to assign.
+          </div>
+        </div>
+      {% endfor %}
+
+      <h2 class="fw-bold">Current Publisher Journalists</h2>
+      {% for journalist in pub_journalists %}
+        <span>{{ journalist.username }}</span>
+        <form method="POST" class="ms-2">
+          {% csrf_token %}
+          <input type="hidden" name="user_role" value="journalist">
+          <input type="hidden" name="user_pk" value="{{ journalist.pk }}">
+          <button type="submit" class="btn btn-danger btn-sm" name="action" value="remove">Remove</button>
+        </form>
+      {% empty %}
+        <div class="col-12">
+          <div class="alert alert-info">
+            No journalists assigned to publisher.
+          </div>
+        </div>
+      {% endfor %}
+      <h2 class="fw-bold">Available Journalists To Assign</h2>
+      {% for journalist in journalists %}
+        <span>{{ journalist.username }}</span>
+        <form method="POST" class="mb-2">
+          {% csrf_token %}
+          <input type="hidden" name="user_role" value="journalist">
+          <input type="hidden" name="user_pk" value="{{ journalist.pk }}">
+          <button type="submit" class="btn btn-primary btn-sm" name="action" value="add">Add</button>
+        </form>
+      {% empty %}
+        <div class="col-12">
+          <div class="alert alert-info">
+            No journalists avaiable to assign.
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endblock %}
+  

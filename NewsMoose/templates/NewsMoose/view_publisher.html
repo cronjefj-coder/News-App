@@ -1,0 +1,143 @@
+<!-- NewsMoose/templates/NewsMoose/puplisher_detail_reader.html -->
+{% extends 'base.html' %}
+{% block title %}
+  News Moose - Publisher
+{% endblock %}
+
+{% block nav_links %}
+  {% if is_reader %}
+    <a class="nav-link" href="{% url 'reader_home' %}">Dashboard</a>
+  {% elif is_editor %}
+    <a class="nav-link" href="{% url 'editor_home' %}">Dashboard</a>
+  {% else %}
+    <a class="nav-link" href="{% url 'journalist_home' %}">Dashboard</a>
+  {% endif %}
+  <a class="nav-link ms-auto" href="{% url 'logout' %}">Log Out</a>
+{% endblock %}
+
+{% block content %}
+  {% if is_reader %}
+    <div class="row justify-content-start mb-2">
+      <div class="col-6 d-flex">
+        {% if not is_subscribed %}
+          <p class="text-muted">
+            If you like the content from this publisher, why not subscribe
+            to receive the latest content directly in your inbox as soon as
+            it is published.
+          </p>
+          <form method="POST" action="{% url 'view_publisher' pk=publisher.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        {% else %}
+          <p class="text-muted">You are subscribed to this publisher.</p>
+        {% endif %}
+      </div>
+    </div>
+  {% elif is_manager %}
+    <div class="row justify-content-start mb-2">
+      <div class="col-6 d-flex flex-column align-items-start">
+        <p class="text-muted">
+          Click below if you want to make changes to the publisher.<br>
+        </p>
+        <a class="btn btn-primary mb-2" href="{% url 'update_publisher' pk=publisher.pk %}">
+          Manage Publisher
+        </a>
+      </div>
+    </div>  
+  {% elif is_journalist %}
+    <div class="row justify content-start mb-2">
+      <p>To create content for the publisher, choose options below:</p>
+      <div class="d-flext gap-2">
+        <a class="btn btn-primary" href="{% url 'create_publisher_article' pub_pk=publisher.pk %}">Create Article</a>
+        <a class="btn btn-primary" href="{% url 'create_publisher_newsletter' pub_pk=publisher.pk %}">Create Newsletter</a>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="row justify-content-start mb-2">
+    <div class="col-6 d-flex">
+      {% if is_reader %}
+        <a class="btn btn-primary mb-2" href="{% url 'reader_home' %}">
+          Back to Dashboard
+        </a>
+      {% elif is_editor %}
+        <a class="btn btn-primary mb-2" href="{% url 'editor_home' %}">
+          Back to Dashboard
+        </a>
+      {% else %}
+        <a class="btn btn-primary mb-2" href="{% url 'journalist_home' %}">
+          Back to Dashboard
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="row justify-content-start mb-2">
+    <h1 class="fw-bold">{{ publisher.name }}</h1>
+    <p>{{ publisher.description }}</p>
+    <h2 class="fw-bold">Published Articles</h2>
+  </div>
+
+  <div class="row g-4">
+    {% for article in articles %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card w-100">
+          <div class="card-body">
+            <h5 class="card-title fw-bold">
+              <a class="text-decoration-underline text-reset" href="{% url 'view_article' pk=article.pk %}">
+                {{ article.title }}
+              </a>
+            </h5>
+            <h6 class="card-subtitle mb-2 text-muted">Written by: {{ article.author.username }}</h6>
+            <h6 class="card-subtitle mb-2 text_muted">Published by: {{ article.publisher.name }}</h6>            
+            <p class="card-text">{{ article.content|truncatewords:25 }}</p>
+          </div>
+        </div>
+      </div>
+      
+    {% empty %}
+      <div class="col-12">
+        <div class="alert alert-info">
+          No articles available for now.
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="row justify-content-start mb-2">
+    <h2 class="fw-bold">Published Newsletters</h2>
+  </div>
+
+  <div class="row g-4">
+    {% for newsletter in newsletters %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card w-100">
+          <div class="card-body">
+            <h5 class="card-title fw-bold">
+              <a class="text-decoration-underline text-reset" href="{% url 'view_newsletter' pk=newsletter.pk %}">
+                {{ newsletter.title }}
+              </a>
+            </h5>
+            <h6 class="card-subtitle mb-2 text-muted">Created By: {{ newsletter.author.username }}</h6>
+            <p class="card-text">{{ newsletter.description|truncatewords:25 }}</p>
+          </div>
+        </div>
+      </div>
+      
+    {% empty %}
+      <div class="col-12">
+        <div class="alert alert-info">
+          No newsletters available for now.
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}
+
+    
+
+
+  
+
+
