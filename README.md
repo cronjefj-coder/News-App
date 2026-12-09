@@ -86,7 +86,9 @@ You will have the ability to reset your password once you have registered. To re
 
 3. **Readers**
 
-As a Reader, you will have access to all published articles and newsletters. Content is divided into two main categories, namely, independent and publisher specific. All independent content will show up directly on your dashboard. To see publisher specific content, select the available publishers. You can also subscribe to either a specific journalist or to a publisher. Subscription options will be available either on top of an article or inside the publisher portals. Once subscribed, you can manage your subscriptions by selecting the subscriptions tab on the navigation bar. For all subscriptions, you will receive an email every time new articles are published by the respective journalist or publisher.
+As a Reader, you will have access to all published articles and newsletters. Content is divided into two main categories, namely, independent and publisher specific. All independent content will show up directly on your dashboard. To see publisher specific content, select the available publishers.
+
+You can also subscribe to either a specific journalist or to a publisher. Subscription options will be available either on top of an article or inside the publisher portals. Once subscribed, you can manage your subscriptions by selecting the subscriptions tab on the navigation bar. For all subscriptions, you will receive an email every time new articles are published by the respective journalist or publisher.
 
 4. **Journalists**
 
