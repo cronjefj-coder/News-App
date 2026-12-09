@@ -84,43 +84,17 @@ Each of the roles are separately explained as their own sections later in this d
 
 You will have the ability to reset your password once you have registered. To reset a password, simply click on the Forgot Password link in the login screen. Note that you will only have 10 minutes to reset your password. After the 10 minutes, you will have to follow the Forgot Password link again if you want to reset the password.
 
-3. **Vendors**
+3. **Readers**
 
-As a Vendor, you will be able to create, edit and delete stores. Within the stores, you will be able to create, edit and delete products that can be sold. Be sure to visit your stores frequently to monitor product stock levels as this will automatically decrease as buyers purchase your products. To view or edit your stores and products, simply click on the store or product title.
+4. **Journalists**
 
-4. **Buyers**
+5. **Editors**
 
-As a Buyer, you will be able to see all products sold from all stores. To purchase a product, simply click on the product title. You will be redirected to the product details where you can either leave a review or add the product to your cart. You can only leave one review per product. Take note that your cart is only populated while you are logged in. As soon as you have logged out, the items not purchased will disappear from your cart. Once you have checked out, you will receive an invoice via email.
+6. **Publishers**
 
 ## API endpoints:
 
-The application also includes API endpoints for some of the features. Please note that POSTMAN was used to test the endpoints. JSON was used as the data format for the API's. The following features are configured as endpoints.
-
-1. **User Registration**
-
-To test the endpoints you will have to register as a user and choose a group (Vendor or Buyer). If you have already registered accounts on the application (for both vendor and buyer) you can use the cridentials in the authentication tab in POSTMAN to authenticate yourself. Please choose basic authentication as the method in POSTMAN. 
-
-If you have not yet registered an account, use a ```POST``` command with the following url ```127.0.0.1:8000/api/register/``` and the following raw command in the Body tab:
-
-```{"username": "Your username", "email": "your email", "password": "password", "conf_pword": "password",  "role_id": "Vendor" or "Buyer"}```
-
-Once you send, you should recveive a response that you are successfully registered.
-
-2. **Create Store**
-
-This is only allowed if you have registered and authenticated yourself as a vendor. Use a ```POST``` command with the following url ```127.0.0.1:8000/api/stores/create/``` and enter the following attributes in the same ```JSON``` syntax used in the register field. ```"name"``` and ```"description"```.
-
-3. **Add Product**
-
-This is only allowed if you have registered and authenticated yourself as a vendor. Use a ```POST``` command and the following url ```127.0.0.1:8000/api/<int:store_id>/product/add/```. Note that a vendor must own the store to create a product in it. To get your ```store_id```, run the View stores and products command (see 4 below). Enter the following attributes in the same ```JSON``` syntax used in the register field. ```"name"```,```"description"```, ```quantity``` and ```price```.
-
-4. **View Stores and Products**
-
-This is allowed for both Vendors and Buyers but you still have to be a registered user thus your cridentials still needs to be added to the authentication tab. Use a ```GET``` command with the following url ```127.0.0.1:8000/api/stores_products/view/```.
-
-5. **Retrieve Reviews**
-
-This is only allowed for vendors. Use a ```GET``` command with the url ```127.0.0.1:8000/api/reviews/```. You will only be able to view reviews of products in your own stores that you created.
+The application also includes API endpoints for some of the features.
 
 ## After app usage:
 
