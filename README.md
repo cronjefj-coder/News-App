@@ -1,7 +1,7 @@
-# Commerce eCom Application
+# News NewsMoose Application
 ## Getting Started
 
-This document provides guidance on how to setup and run Commerce.
+This document provides guidance on how to setup and run News.
 
 ## Prerequisites
 
@@ -26,9 +26,15 @@ Ensure that you are within the directory where the environment was created.
 
 2. **Upgrade pip and install project dependencies:**
 
-Make sure you have the latest pip version by running ```python -m pip install --upgrade pip```.
+Make sure you have the latest pip version by running
+```cmd
+python -m pip install --upgrade pip
+```
 
-Run the following command for project dependencies: ```python -m pip install -r requirements.txt```
+Run the following command for project dependencies:
+```cmd
+python -m pip install -r requirements.txt
+```
 
 3. **Database update:**
 
