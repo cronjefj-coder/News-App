@@ -18,8 +18,10 @@ To setup a virtual environment on your system, use the following command in comm
 pip -m venv env_name
 ```
 
-To activate the environment,  run ```cmd
-env_name\Scripts\activate```
+To activate the environment,  run
+```cmd
+env_name\Scripts\activate
+```
 Ensure that you are within the directory where the environment was created.
 
 2. **Upgrade pip and install project dependencies:**
