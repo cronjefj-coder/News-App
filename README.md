@@ -69,21 +69,25 @@ This will start the local server http://127.0.0.1:8000/. You can open your prefe
 
 ## Application Features:
 
-When you have navigated to the server url, the application will a Welcome page that allows you to register or login. 
+When you have navigated to the server url, the application will a Welcome page. The welcome page will have previews of the latest articles and newsletters. To access full articles or newsletters, you must register.
 
 1. **Registration**
 
-You can register as either a Vendor or a Buyer. After successful registration, you will be automatically logged in and redirected to the relevant home page depending on your choice of Vendor or Buyer. Note that if you want to register as both a Vendor and Buyer, you will have to use different usernames and register separately.
+Registration offers the following roles:
+- Editor
+- Reader
+- Journalist
+Each of the roles are separately explained as their own sections later in this document. Once registration is completed, you will be redirected to the respective dashboard of the specific role. Note that if you want to register for multiple roles, you will have to use different usernames for each account.
 
-3. **Forgot password**
+2. **Forgot password**
 
 You will have the ability to reset your password once you have registered. To reset a password, simply click on the Forgot Password link in the login screen. Note that you will only have 10 minutes to reset your password. After the 10 minutes, you will have to follow the Forgot Password link again if you want to reset the password.
 
-2. **Vendors**
+3. **Vendors**
 
 As a Vendor, you will be able to create, edit and delete stores. Within the stores, you will be able to create, edit and delete products that can be sold. Be sure to visit your stores frequently to monitor product stock levels as this will automatically decrease as buyers purchase your products. To view or edit your stores and products, simply click on the store or product title.
 
-3. **Buyers**
+4. **Buyers**
 
 As a Buyer, you will be able to see all products sold from all stores. To purchase a product, simply click on the product title. You will be redirected to the product details where you can either leave a review or add the product to your cart. You can only leave one review per product. Take note that your cart is only populated while you are logged in. As soon as you have logged out, the items not purchased will disappear from your cart. Once you have checked out, you will receive an invoice via email.
 
