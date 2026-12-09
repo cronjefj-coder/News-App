@@ -77,6 +77,7 @@ Registration offers the following roles:
 - Editor
 - Reader
 - Journalist
+  
 Each of the roles are separately explained as their own sections later in this document. Once registration is completed, you will be redirected to the respective dashboard of the specific role. Note that if you want to register for multiple roles, you will have to use different usernames for each account.
 
 2. **Forgot password**
