@@ -103,7 +103,12 @@ As a journalist you will be able to create articles and newsletters as content. 
 
 6. **Editors**
 
-7. **Publishers**
+As an editor, you can have either an independent editing role or belong to a publisher. Note you cannot have both roles. As an independent editor, you will be able to review and approve independent content created by journalists. When you are linked to a publisher, only content for those specific publishers can be reviewed and approved.
+
+Content available for review will be visible on your dashboard for you to accept. Once you accepted the content for review, it will move down to under review on your dashboard where you can access it and after review, you can approve and publish the relevant content.
+
+- Publisher management
+ As an editor, you have the ability to create a publisher. Once you have created a specific publisher, you will be assigned as the managing editor of that publisher. You will only be able to manage publishers that you have created. To create a new publisher, click on the button on your dashboard and enter the name and a description. Once saved, you will be able to access your managed publishers on your dashboard for further editing and assigning of editors and journalists.
 
 ## API endpoints:
 
