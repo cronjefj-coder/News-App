@@ -41,6 +41,7 @@ python -m pip install -r requirements.txt
 ```
 
 4. **Database setup:**
+   
 This is the setup for using MariaDB as a datbase. From the command prompt, log in to the MariaDB command line as a root user with your password.
 ```cmd
 mysql -u root -p
@@ -50,13 +51,26 @@ Once you are logged in, enter the following query to create the database:
 CREATE DATABASE your_database_name CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 EXIT;
 ```
-Run
+You can replace 'your_database_name' with any name you want as a database name. Once you have created the database, update the database settings inside the Django settings.py file:
+```python
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'your_database_name,
+        'USER': 'root',
+        'PASSWORD': 'your_password',
+        'HOST': 'localhost',
+        'PORT': '3306',
+    }
+}
+```
+Change the NAME to your created database name and replace 'your_password' with your MariaDB password. Once the settings have been updated, run:
 ```cmd
 python manage.py migrate
 ```
 to ensure the database is up to date.
 
-4. **Group setup:**
+5. **Group setup:**
 
 After you have updated the database, run
 ```cmd
@@ -64,14 +78,14 @@ python manage.py group_setup
 ```
 to create and setup the groups and permissions.
 
-5. **Admin superuser:**
+6. **Admin superuser:**
 
 If you want access to the Django administration section of the application, you will have to create an admin superuser by running
 ```cmd
 python manage.py createsuperuser
 ```
 
-6. **Run the application:**
+7. **Run the application:**
 
 To run the application use the command 
 ```cmd
