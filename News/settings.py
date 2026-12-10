@@ -86,11 +86,11 @@ WSGI_APPLICATION = 'News.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'NewsDB',
-        'USER': 'username',
-        'PASSWORD': 'password',
+        'NAME': 'your_database_name,
+        'USER': 'root',
+        'PASSWORD': 'your_password',
         'HOST': 'localhost',
-        'PORT': '',
+        'PORT': '3306',
     }
 }
 
