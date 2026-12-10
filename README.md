@@ -64,7 +64,7 @@ DATABASES = {
     }
 }
 ```
-Change the NAME to your created database name and replace 'your_password' with your MariaDB password. Once the settings have been updated, run:
+Change the NAME to your created database name and replace 'your_password' with your MariaDB password. Once the settings have been updated, run the following in command prompt. Ensure you are in your project directory:
 ```cmd
 python manage.py migrate
 ```
@@ -72,7 +72,7 @@ to ensure the database is up to date.
 
 5. **Group setup:**
 
-After you have updated the database, run
+After you have updated the database, run in command prompt:
 ```cmd
 python manage.py group_setup
 ```
@@ -80,14 +80,14 @@ to create and setup the groups and permissions.
 
 6. **Admin superuser:**
 
-If you want access to the Django administration section of the application, you will have to create an admin superuser by running
+If you want access to the Django administration section of the application, you will have to create an admin superuser by running in command prompt
 ```cmd
 python manage.py createsuperuser
 ```
 
 7. **Run the application:**
 
-To run the application use the command 
+To run the application use the command in command prompt.
 ```cmd
 python manage.py runserver
 ```
