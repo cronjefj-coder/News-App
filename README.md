@@ -92,9 +92,18 @@ You can also subscribe to either a specific journalist or to a publisher. Subscr
 
 4. **Journalists**
 
-5. **Editors**
+As a journalist you will be able to create articles and newsletters as content. Once you log in, your dashboard will show all content that you have created and that has been approved and published by an editor. To start creating content, there are links on your dashboard to create independent content. If you are linked to a publisher, scroll down to your linked publishers on your dashboard, enter the publisher's dashboard by clicking the respective publisher and you will find buttons to create content for that specific publisher.
 
-6. **Publishers**
+- Article creation and editing:
+
+  After creating an article and saving it for the first time, this article will move to your Workspace (link in the navigation bar). In your workspace, you can edit articles that have not yet been submitted for review. Once you are satisfied with the article, submit it for review. The article will be sent to editors (either for a publisher or independently) for review and approval. Once the editor approves the article, it will be published and you will find it on your dashboard under your published content, if it was independently published. For publisher articles, go to the respective publisher and you will find the published article under the publisher content.
+
+- Newsletter creation and editing:
+  Initial creation of newsletters will only allow you to specify a title and description of the newsletter. Once you have entered those fields, save the newsletter and it will move to your Workspace. Within the workspace, click on the newsletter to start adding articles to your newsletter. Once you are satisfied with the content, you can submit for review and the newsletter will follow the same review and approval process as articles.
+
+6. **Editors**
+
+7. **Publishers**
 
 ## API endpoints:
 
