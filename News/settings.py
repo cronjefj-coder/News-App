@@ -86,7 +86,7 @@ WSGI_APPLICATION = 'News.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'your_database_name,
+        'NAME': 'your_database_name',
         'USER': 'root',
         'PASSWORD': 'your_password',
         'HOST': 'localhost',
