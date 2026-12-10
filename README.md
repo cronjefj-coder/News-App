@@ -48,7 +48,7 @@ to ensure the database is up to date.
 
 After you have updated the database, run
 ```cmd
-python manage.py setup_group
+python manage.py group_setup
 ```
 to create and setup the groups and permissions.
 
