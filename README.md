@@ -40,8 +40,16 @@ Run the following command for project dependencies:
 python -m pip install -r requirements.txt
 ```
 
-3. **Database update:**
-
+4. **Database setup:**
+This is the setup for using MariaDB as a datbase. From the command prompt, log in to the MariaDB command line as a root user with your password.
+```cmd
+mysql -u root -p
+```
+Once you are logged in, enter the following query to create the database:
+```sql
+CREATE DATABASE your_database_name CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+EXIT;
+```
 Run
 ```cmd
 python manage.py migrate
