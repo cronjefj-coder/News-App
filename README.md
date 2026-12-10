@@ -11,9 +11,13 @@ Python 3.11 is required to be installed on your system.
 
 Take note that this setup is for a Windows operating system using command prompt. If you have a MacOS or Linux setup, the commands will differ. Please refer to MacOS or Linux terminal documentation for equivalent commands. Clone the github repository for the application.
 
-1. **Setup an isolated Python virtual environment:**
+1. **Clone Github repository**
 
-To setup a virtual environment on your system, use the following command in command prompt.
+To access/download the project, clone ```https://github.com/cronjefj-coder/News-App``` github repository and store the project in your preferred project folder.
+
+2. **Setup an isolated Python virtual environment:**
+
+To setup a virtual environment on your system, navigate to your project directory where the github repository is stored and use the following command in command prompt.
 ```cmd
 pip -m venv env_name
 ```
@@ -24,7 +28,7 @@ env_name\Scripts\activate
 ```
 Ensure that you are within the directory where the environment was created.
 
-2. **Upgrade pip and install project dependencies:**
+3. **Upgrade pip and install project dependencies:**
 
 Make sure you have the latest pip version by running
 ```cmd
