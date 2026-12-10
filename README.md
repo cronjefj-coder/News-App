@@ -99,6 +99,7 @@ As a journalist you will be able to create articles and newsletters as content. 
   After creating an article and saving it for the first time, this article will move to your Workspace (link in the navigation bar). In your workspace, you can edit articles that have not yet been submitted for review. Once you are satisfied with the article, submit it for review. The article will be sent to editors (either for a publisher or independently) for review and approval. Once the editor approves the article, it will be published and you will find it on your dashboard under your published content, if it was independently published. For publisher articles, go to the respective publisher and you will find the published article under the publisher content.
 
 - Newsletter creation and editing:
+  
   Initial creation of newsletters will only allow you to specify a title and description of the newsletter. Once you have entered those fields, save the newsletter and it will move to your Workspace. Within the workspace, click on the newsletter to start adding articles to your newsletter. Once you are satisfied with the content, you can submit for review and the newsletter will follow the same review and approval process as articles.
 
 6. **Editors**
@@ -107,7 +108,8 @@ As an editor, you can have either an independent editing role or belong to a pub
 
 Content available for review will be visible on your dashboard for you to accept. Once you accepted the content for review, it will move down to under review on your dashboard where you can access it and after review, you can approve and publish the relevant content.
 
-- Publisher management
+- Publisher management:
+  
  As an editor, you have the ability to create a publisher. Once you have created a specific publisher, you will be assigned as the managing editor of that publisher. You will only be able to manage publishers that you have created. To create a new publisher, click on the button on your dashboard and enter the name and a description. Once saved, you will be able to access your managed publishers on your dashboard for further editing and assigning of editors and journalists.
 
 ## API endpoints:
