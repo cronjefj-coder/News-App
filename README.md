@@ -94,11 +94,11 @@ You can also subscribe to either a specific journalist or to a publisher. Subscr
 
 As a journalist you will be able to create articles and newsletters as content. Once you log in, your dashboard will show all content that you have created and that has been approved and published by an editor. To start creating content, there are links on your dashboard to create independent content. If you are linked to a publisher, scroll down to your linked publishers on your dashboard, enter the publisher's dashboard by clicking the respective publisher and you will find buttons to create content for that specific publisher.
 
-- Article creation and editing:
+- **Article creation and editing:**
 
   After creating an article and saving it for the first time, this article will move to your Workspace (link in the navigation bar). In your workspace, you can edit articles that have not yet been submitted for review. Once you are satisfied with the article, submit it for review. The article will be sent to editors (either for a publisher or independently) for review and approval. Once the editor approves the article, it will be published and you will find it on your dashboard under your published content, if it was independently published. For publisher articles, go to the respective publisher and you will find the published article under the publisher content.
 
-- Newsletter creation and editing:
+- **Newsletter creation and editing:**
   
   Initial creation of newsletters will only allow you to specify a title and description of the newsletter. Once you have entered those fields, save the newsletter and it will move to your Workspace. Within the workspace, click on the newsletter to start adding articles to your newsletter. Once you are satisfied with the content, you can submit for review and the newsletter will follow the same review and approval process as articles.
 
@@ -108,16 +108,28 @@ As an editor, you can have either an independent editing role or belong to a pub
 
 Content available for review will be visible on your dashboard for you to accept. Once you accepted the content for review, it will move down to under review on your dashboard where you can access it and after review, you can approve and publish the relevant content.
 
-- Publisher management:
+- **Publisher management:**
   
  As an editor, you have the ability to create a publisher. Once you have created a specific publisher, you will be assigned as the managing editor of that publisher. You will only be able to manage publishers that you have created. To create a new publisher, click on the button on your dashboard and enter the name and a description. Once saved, you will be able to access your managed publishers on your dashboard for further editing and assigning of editors and journalists.
 
 ## API endpoints:
 
-The application also includes API endpoints for some of the features.
+The application also includes API endpoints for some of the features. Note the server domain must precede these paths. The following endpoints are available:
+
+- api/register/: registration of users.
+- api/articles/: View articles.
+- api/articles/<article id>/: View a specific article.
+- api/articles/create/: create articles.
+- api/articles/<article id>/update/: Edit articles.
+- api/articles/<article id>/delete/: Delete articles.
+- api/article/approved/: Logging an article once it has been approved by an editor.
 
 ## After app usage:
 
 Do take note that after you have used the application and closed your browser, the server must be stopped. Within the command prompt terminal, navigate to the bottom and press CTRL-C to stop the server.
 
-Also note to deactivate your virtual environment when you are done with the application. In the command prompt terminal, type ```deactivate``` and the virtual environment will be deactivated.
+Also note to deactivate your virtual environment when you are done with the application. In the command prompt terminal, type 
+```cmd
+deactivate
+```
+and the virtual environment will be deactivated.
